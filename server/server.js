@@ -37,6 +37,12 @@ app.use('/api/tasks', taskRoutes);
 app.use(errorHandler);
 
 // Start Server
-app.listen(PORT, () => {
-  console.log(`🚀 Server is running on http://localhost:${PORT}`);
+const LISTEN_HOST = process.env.HOST || '0.0.0.0';
+
+app.listen(PORT, LISTEN_HOST, () => {
+  // Prefer an externally provided base URL (Render sets RENDER_EXTERNAL_URL),
+  // fall back to an explicit BASE_URL, otherwise show localhost for dev.
+  const external = process.env.RENDER_EXTERNAL_URL || process.env.BASE_URL;
+  const displayBase = external || `http://localhost:${PORT}`;
+  console.log(`🚀 Server is running on ${displayBase}`);
 });
